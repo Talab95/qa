@@ -80,7 +80,8 @@
         var v = params.get(key);
         if (v !== null && /^[0-9]{1,4}$/.test(v)) out.push(v);
       });
-      var link = "quran://" + (out.length ? out.join("/") : "");
+      //var link = "quran://" + (out.length ? out.join("/") : "");
+      var link = "intent://3/17#Intent;scheme=quran;package=com.quran.labs.androidquran;action=android.intent.action.VIEW;end";
 
       var button = document.getElementById("open");
       button.href = link;

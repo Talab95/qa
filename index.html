@@ -70,7 +70,7 @@
       Quran Android must be installed on this computer with its links enabled.</p>
   </main>
   <script>
-    // Page address:  https://.../?s={surah_no}/v={verse_no}
+    // Page address:  https://.../?s={surah_no}&v={verse_no}
     // Forwards to:   quran://{surah_no}/{verse_no}
     // Only these four whole numbers are copied (digits only, max 4), so this page cannot be used to open anything else.
     (function () {
@@ -78,7 +78,7 @@
       var out = [];
       ["s", "v"].forEach(function (key) {
         var v = params.get(key);
-        if (v !== null && /^[0-9]{1,4}$/.test(v)) out.push(key + "=" + v);
+        if (v !== null && /^[0-9]{1,4}$/.test(v)) out.push(v);
       });
       var link = "quran://" + (out.length ? out.join("/") : "");
 

@@ -6,27 +6,25 @@
   <script>
     window.onload = function() {
       const params = new URLSearchParams(window.location.search);
-      // Parse parameters as integers to prevent invalid input; default to 1:1 if missing
       const surah = parseInt(params.get("s"), 10) || 1;
       const ayah = parseInt(params.get("v"), 10) || 1;
 
-      const intentUrl = `intent://${surah}/${ayah}#Intent;scheme=quran;package=com.quran.labs.androidquran;end;`;
+      const directUri = `quran://${surah}/${ayah}`;
 
-      // Update the fallback button and status text
       const fallbackLink = document.getElementById("fallback-link");
-      fallbackLink.href = intentUrl;
+      fallbackLink.href = directUri;
       fallbackLink.textContent = `Open Surah ${surah}, Ayah ${ayah} in Quran Android`;
       document.getElementById("status").textContent = `Opening Surah ${surah}, Ayah ${ayah}...`;
 
-      // Attempt automatic redirect
-      window.location.href = intentUrl;
+      // Launch direct custom scheme without Play Store fallback
+      window.location.href = directUri;
     };
   </script>
 </head>
 <body style="font-family: sans-serif; text-align: center; padding: 40px 20px;">
   <p id="status">Preparing link...</p>
   <a id="fallback-link"
-     href="intent://1/1#Intent;scheme=quran;package=com.quran.labs.androidquran;end;"
+     href="quran://1/1"
      style="display: inline-block; margin-top: 12px; padding: 14px 24px; background: #2e7d32; color: white; text-decoration: none; border-radius: 8px; font-size: 18px;">
     Open Quran Android
   </a>
